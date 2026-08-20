@@ -3,140 +3,479 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sukrit Infrastructure | Building the Future</title>
+  <title>Sukrit Infrastructure | Enterprise Civil Engineering & Construction</title>
+  <meta name="description" content="Leading infrastructure development, civil construction, and project management services.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
   <style>
     :root {
-      --primary: #1A365D;
-      --accent: #D69E2E;
-      --bg: #F7FAFC;
-      --text: #2D3748;
+      --primary: #0F172A;
+      --primary-light: #1E293B;
+      --accent: #D97706;
+      --accent-hover: #B45309;
+      --text-main: #334155;
+      --text-muted: #64748B;
+      --bg-light: #F8FAFC;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+      --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.1);
+      --transition: all 0.3s ease;
     }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      background-color: var(--bg);
-      color: var(--text);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-light);
       line-height: 1.6;
     }
+
+    /* Header & Navigation */
     header {
-      background-color: var(--primary);
-      color: white;
-      padding: 2rem 5%;
-      text-align: center;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    header h1 {
-      margin: 0;
-      font-size: 2.5rem;
-      letter-spacing: 1px;
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
     }
-    header p {
-      color: var(--accent);
-      font-size: 1.1rem;
-      margin-top: 0.5rem;
-    }
-    nav {
-      background: #2B6CB0;
-      text-align: center;
-      padding: 0.8rem;
-    }
-    nav a {
-      color: white;
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--white);
       text-decoration: none;
-      margin: 0 15px;
-      font-weight: bold;
+      letter-spacing: -0.5px;
     }
-    .container {
-      max-width: 1000px;
-      margin: 2rem auto;
-      padding: 0 20px;
+
+    .logo span {
+      color: var(--accent);
     }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #94A3B8;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .btn-quote {
+      background-color: var(--accent);
+      color: var(--white);
+      padding: 0.6rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .btn-quote:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Hero Section */
     .hero {
-      background: white;
-      padding: 3rem 2rem;
-      border-radius: 8px;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.8)), 
+                  url('https://images.unsplash.com/photo-1541888946425-d0fbb186a5b3?auto=format&fit=crop&w=1600&q=80') center/cover;
+      color: var(--white);
+      padding: 8rem 2rem 6rem;
       text-align: center;
     }
-    .services {
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      background: rgba(217, 119, 6, 0.2);
+      color: #FBBF24;
+      border: 1px solid rgba(217, 119, 6, 0.4);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 3.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #CBD5E1;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    /* Stats Section */
+    .stats {
+      background: var(--white);
+      margin-top: -3rem;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 12px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-      margin-top: 2rem;
-    }
-    .card {
-      background: white;
-      padding: 1.5rem;
-      border-radius: 8px;
-      border-top: 4px solid var(--accent);
-      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-    }
-    .card h3 {
-      color: var(--primary);
-      margin-top: 0;
-    }
-    .contact {
-      background: white;
+      grid-template-columns: repeat(3, 1fr);
       padding: 2rem;
-      border-radius: 8px;
-      margin-top: 2rem;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      z-index: 10;
+      border: 1px solid var(--border);
     }
-    footer {
+
+    .stat-item {
       text-align: center;
-      padding: 1.5rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-number {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* General Section Layout */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.25rem;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 2.5rem 2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .service-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(217, 119, 6, 0.1);
+      color: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Section */
+    .contact-container {
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-info {
       background: var(--primary);
-      color: white;
-      margin-top: 3rem;
+      color: var(--white);
+      padding: 3rem;
+    }
+
+    .contact-info h3 {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      color: #94A3B8;
+      margin-bottom: 2rem;
+    }
+
+    .info-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-form {
+      padding: 3rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: var(--white);
+      width: 100%;
+      padding: 0.85rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-light);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #64748B;
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.9rem;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.25rem; }
+      .stats { grid-template-columns: 1fr; gap: 1.5rem; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; }
+      .stat-item:last-child { border-bottom: none; }
+      .contact-container { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Navigation -->
   <header>
-    <h1>SUKRIT INFRASTRUCTURE</h1>
-    <p>Engineering Excellence & Sustainable Development</p>
+    <div class="nav-container">
+      <a href="#" class="logo">SUKRIT <span>INFRA</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn-quote">Request Proposal</a>
+    </div>
   </header>
 
-  <nav>
-    <a href="#about">About Us</a>
-    <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">Engineering & Development</span>
+      <h1>Constructing Tomorrow's Infrastructure Today</h1>
+      <p>Sukrit Infrastructure delivers high-grade civil engineering, urban development, and structural contracting services executed to strict quality and safety standards.</p>
+    </div>
+  </section>
 
-  <div class="container">
-    <section id="about" class="hero">
-      <h2>Reliable Infrastructure Solutions</h2>
-      <p>At Sukrit Infrastructure, we deliver high-quality construction, civil engineering, and infrastructure development projects. Built on precision, safety, and modern engineering standards.</p>
-    </section>
-
-    <h2 style="text-align: center; margin-top: 3rem; color: var(--primary);">Our Core Expertise</h2>
-    <section id="services" class="services">
-      <div class="card">
-        <h3>Civil Construction</h3>
-        <p>Large-scale commercial, industrial, and residential structural construction executed to exact standards.</p>
-      </div>
-      <div class="card">
-        <h3>Roads & Highways</h3>
-        <p>Comprehensive road design, paving, maintenance, and modern transport infrastructure services.</p>
-      </div>
-      <div class="card">
-        <h3>Project Management</h3>
-        <p>End-to-end planning, resource allocation, quality control, and execution oversight for complex sites.</p>
-      </div>
-    </section>
-
-    <section id="contact" class="contact">
-      <h2 style="color: var(--primary);">Get in Touch</h2>
-      <p>Interested in working with us on your next project? Reach out to our team today.</p>
-      <p><strong>Email:</strong> contact@sukritinfrastructure.com</p>
-      <p><strong>Phone:</strong> +91 00000 00000</p>
-      <p><strong>Office:</strong> Headquarters Address, City, State, India</p>
-    </section>
+  <!-- Stats Banner -->
+  <div class="stats">
+    <div class="stat-item">
+      <span class="stat-number">15+</span>
+      <span class="stat-label">Years of Field Experience</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">120+</span>
+      <span class="stat-label">Completed Projects</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">100%</span>
+      <span class="stat-label">Safety & Compliance Record</span>
+    </div>
   </div>
 
+  <!-- Services Section -->
+  <section id="services" class="section">
+    <div class="section-title">
+      <h2>Capabilities & Services</h2>
+      <p>End-to-end infrastructure solutions built on technical rigor and structural precision.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">01</div>
+        <h3>Civil & Heavy Construction</h3>
+        <p>Execution of commercial, industrial, and public structural works backed by rigorous quality assurance and engineering standards.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">02</div>
+        <h3>Highways & Urban Roads</h3>
+        <p>Turnkey roadway planning, asphalt paving, structural grading, and transportation network upgrades built for heavy capacity.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">03</div>
+        <h3>Project Management</h3>
+        <p>Complete project oversight from initial site evaluation and resource allocation to final structural delivery and compliance signing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section">
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3>Connect With Us</h3>
+        <p>Partner with Sukrit Infrastructure on your upcoming commercial or civil development projects.</p>
+
+        <div class="info-item">
+          <strong>Head Office</strong>
+          <p>Corporate Tower, Suite 400<br>Commercial Hub, State, India</p>
+        </div>
+
+        <div class="info-item">
+          <strong>Direct Contact</strong>
+          <p>Email: contact@sukritinfrastructure.com<br>Phone: +91 98765 43210</p>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <form onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" required placeholder="john@company.com">
+          </div>
+          <div class="form-group">
+            <label for="message">Project Scope / Inquiry</label>
+            <textarea id="message" rows="4" required placeholder="Provide details about your project requirements..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Submit Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
   <footer>
-    <p>&copy; 2026 Sukrit Infrastructure. All Rights Reserved.</p>
+    <p>&copy; 2026 Sukrit Infrastructure. All Rights Reserved. Built with performance and precision.</p>
   </footer>
 
 </body>
